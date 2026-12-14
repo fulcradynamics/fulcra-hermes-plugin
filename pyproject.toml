@@ -1,6 +1,6 @@
 [project]
 name = "fulcra-hermes-plugin"
-version = "1.0.0"
+version = "1.0.1"
 requires-python = ">=3.11"
 # Runs inside Hermes on the standard library alone, so installing asks no dependency consent. Keep it
 # empty: Hermes treats any dependency or dependency group here as packages to install.
