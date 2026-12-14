@@ -142,7 +142,7 @@ def setup_commands(plugin_id, url=DEFAULT_URL):
     commands = []
     if not configured():
         commands.append(('Add the Fulcra MCP server and sign in (opens your browser)',
-                         f'hermes mcp add {SERVER} --url {url} --auth oauth --connect-timeout 300'))
+                         f'hermes mcp add {SERVER} --url {url} --auth oauth'))
     if not allowed(plugin_id):
         commands.append(("Let the Fulcra plugin use it for what's new and the Desktop page",
                          f"hermes config set plugins.entries.{plugin_id}.mcp_allowlist '[\"{SERVER}\"]'"))
