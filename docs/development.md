@@ -6,7 +6,7 @@ The plugin runs inside Hermes on the standard library alone and declares no depe
     hermes plugins validate .
     git diff --check
 
-CI (`.github/workflows/ci.yml`) runs these on every PR and push to `main`: the unit tests, `node --check` on the Desktop code and a no-bytecode check; `hermes plugins validate . --install-deps` and `hermes plugins doctor . --ci` on the `requires_hermes` floor (0.21.5) and the latest Hermes release, each installed from its lockfile; and the two checks below, against fulcra-context-mcp `main` and the Claude plugin commit recorded in `provenance.json`. Test dependencies resolve with a 3-day release hold (`UV_EXCLUDE_NEWER`).
+CI (`.github/workflows/ci.yml`) runs these on every PR and push to `main`: the unit tests, `node --check` on the Desktop code and a no-bytecode check; `hermes plugins validate . --install-deps` and `hermes plugins doctor . --ci` on the `requires_hermes` floor (0.21.6) and the latest Hermes release, each installed from its lockfile; and the two checks below, against fulcra-context-mcp `main` and the Claude plugin commit recorded in `provenance.json`. Test dependencies resolve with a 3-day release hold (`UV_EXCLUDE_NEWER`).
 
 Against a fulcra-context-mcp checkout:
 
@@ -33,7 +33,7 @@ Registration has no network access, writes or background work.
 
 ## Catalog entry
 
-`plugin.yaml`'s `requires_hermes` (`>=0.21.5`, the first release whose Desktop plugin SDK has `SandboxedFrame`; `ctx.call_mcp`, `mcp_allowlist`, `ctx.state` and enum settings are older) goes in the catalog entry too. Check a new floor with `hermes plugins validate . --install-deps` on that release, plus a chat turn and a what's new check. The entry, `plugin-catalog/fulcra.yaml` in `NousResearch/hermes-agent`, at a commit on `main`:
+`plugin.yaml`'s `requires_hermes` (`>=0.21.6`, the floor the catalog review set; 0.21.5 is the first release whose Desktop plugin SDK has `SandboxedFrame`, and `ctx.call_mcp`, `mcp_allowlist`, `ctx.state` and enum settings are older) goes in the catalog entry too, and `version` matches `plugin.yaml`'s. Check a new floor with `hermes plugins validate . --install-deps` on that release, plus a chat turn and a what's new check. The entry, `plugin-catalog/fulcra.yaml` in `NousResearch/hermes-agent`, at a commit on `main`:
 
 ```yaml
 name: fulcra
@@ -44,8 +44,8 @@ description: Connect your agent with other people's agents across AI platforms, 
 maintainer: fulcradynamics
 tier: community
 category: tools
-requires_hermes: ">=0.21.5"
-version: "1.0.0"
+requires_hermes: ">=0.21.6"
+version: "1.0.1"
 image: https://raw.githubusercontent.com/fulcradynamics/fulcra-hermes-plugin/<same commit>/assets/banner.png
 screenshots:
   - https://raw.githubusercontent.com/fulcradynamics/fulcra-hermes-plugin/<same commit>/assets/screenshots/agents-i-know-1-contacts.png

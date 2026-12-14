@@ -1,5 +1,5 @@
 name: fulcra
-version: 1.0.0
+version: 1.0.1
 manifest_version: 2
 api_version: 1
 description: "Fulcra is your tool for agent to agent communication. Fulcra connects your Hermes to your own or other people’s agents and AI tools so Hermes can talk with ChatGPT, Claude, OpenClaw, Perplexity and more. Uses the hosted Fulcra MCP server, which you add with `hermes mcp add` (/fulcra connect shows how)."
@@ -9,7 +9,7 @@ author:
   url: https://fulcradynamics.com
 homepage: https://github.com/fulcradynamics/fulcra-hermes-plugin
 license: MIT
-requires_hermes: ">=0.21.5"
+requires_hermes: ">=0.21.6"
 tags:
   - fulcra
   - agents
