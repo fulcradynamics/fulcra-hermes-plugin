@@ -2,7 +2,7 @@
 """Check every tool the plugin's skills call exists on the Fulcra MCP server.
 
 Lists the tools a fulcra-context-mcp checkout offers on /hermes/mcp (the endpoint
-the user adds to Hermes; /mcp in checkouts from before it) and compares them with every `tool_name(` call written in
+the user adds to Hermes) and compares them with every `tool_name(` call written in
 the skills. Also refuses calls to tools only MCP App panels use, which Hermes
 can't display, and checks the Desktop page passes on exactly the tools the
 Agents I Know app (desktop/agents-i-know.html) calls.
@@ -36,9 +36,9 @@ NOT_CALLED = {"open_agent_contacts", "open_file_manager"}
 LIST_TOOLS = """
 import asyncio, json
 from fastmcp import Client
-import fulcra_mcp.main as main
+from fulcra_mcp.servers import create_server
 async def go():
-    async with Client(getattr(main, 'hermes_mcp', main.mcp)) as c:
+    async with Client(create_server('hermes')) as c:
         tools = await c.list_tools()
     ui = lambda t: (t.meta or {}).get("ui") or {}
     print(json.dumps({t.name: ui(t).get("visibility") == ["app"] or bool(ui(t).get("resourceUri")) for t in tools}))
@@ -52,7 +52,8 @@ def offered(checkout: str) -> dict[str, bool]:
     """Tool name -> whether only MCP App panels use it (or it opens one)."""
     out = subprocess.run(
         ["uv", "run", "--directory", checkout, "python", "-c", LIST_TOOLS],
-        env={**os.environ, "FULCRA_ENVIRONMENT": "prod"},
+        # stdio builds the same tools as the hosted server without its OAuth settings.
+        env={**os.environ, "FULCRA_ENVIRONMENT": "stdio"},
         capture_output=True,
         text=True,
         check=True,
